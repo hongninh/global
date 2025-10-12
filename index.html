@@ -3,14 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quiz JavaScript</title>
+    <title>Quiz</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <main class="container">
       <section id="quiz-view" class="card" aria-live="polite">
         <header class="header">
-          <h1 class="title">Quiz JavaScript</h1>
+          <div class="header-top">
+            <div>
+              <h1 id="game-title" class="title">&nbsp;</h1>
+              <p id="game-desc" class="subtitle">&nbsp;</p>
+            </div>
+            <div class="header-right">
+              <div id="timer" class="timer" aria-label="Thời gian còn lại">--:--</div>
+              <div class="meta">
+                <span id="meta-grade" class="meta-item"></span>
+                <span id="meta-age" class="meta-item"></span>
+                <span id="meta-diff" class="meta-item"></span>
+                <span id="meta-version" class="meta-item"></span>
+              </div>
+            </div>
+          </div>
           <div class="progress" aria-hidden="true">
             <div id="progress-bar" class="progress-bar"></div>
           </div>
@@ -19,11 +33,20 @@
 
         <div id="question-container" class="question">
           <h2 id="question-text" class="question-text">&nbsp;</h2>
-          <ul id="answers-list" class="answers" role="list"></ul>
+          <div id="media-container" class="media"></div>
+          <div id="question-body" class="qbody"></div>
+
+          <div class="hint">
+            <button id="btn-hint" type="button" class="btn small">Gợi ý</button>
+            <div id="hint-content" class="hint-content" hidden></div>
+          </div>
+
+          <div id="feedback" class="feedback" hidden></div>
         </div>
 
         <div class="actions">
           <button id="btn-prev" type="button" class="btn" aria-label="Câu trước">Trước</button>
+          <button id="btn-check" type="button" class="btn">Xác nhận</button>
           <span class="spacer"></span>
           <button id="btn-next" type="button" class="btn" disabled>Tiếp</button>
           <button id="btn-submit" type="button" class="btn primary" disabled>Nộp bài</button>
@@ -33,6 +56,7 @@
       <section id="result-view" class="card" hidden>
         <h2>Kết quả</h2>
         <p id="score-text" class="score"></p>
+        <p id="passfail-text" class="score"></p>
         <div id="review-list" class="review-list"></div>
         <div class="actions">
           <span class="spacer"></span>
@@ -45,6 +69,7 @@
       Bạn cần bật JavaScript để chạy quiz này.
     </noscript>
 
+    <script defer src="game_data.js"></script>
     <script defer src="script.js"></script>
   </body>
 </html>
