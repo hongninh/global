@@ -1,5 +1,63 @@
 <!DOCTYPE html>
-<html>
-<head><title>Hello GitHub</title></head>
-<body><h1>My first commit!</h1></body>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App - Trắc nghiệm trực tuyến</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="quiz-header">
+            <h1>🎯 Quiz Trắc Nghiệm</h1>
+            <p class="description">Kiểm tra kiến thức của bạn với các câu hỏi thú vị!</p>
+        </div>
+
+        <div id="quiz-start" class="quiz-section active">
+            <h2>Chào mừng đến với Quiz!</h2>
+            <p>Bạn sẽ trả lời <strong id="total-questions">10</strong> câu hỏi.</p>
+            <p>Mỗi câu hỏi có <strong>4 lựa chọn</strong>, chỉ có <strong>1 đáp án đúng</strong>.</p>
+            <button id="start-btn" class="btn btn-primary">Bắt đầu Quiz</button>
+        </div>
+
+        <div id="quiz-game" class="quiz-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="question-info">
+                <span id="current-question">1</span> / <span id="total-question-count">10</span>
+            </div>
+            
+            <div class="question-container">
+                <h2 id="question-text">Câu hỏi sẽ hiển thị ở đây</h2>
+                <div id="answers-container" class="answers">
+                    <!-- Các đáp án sẽ được thêm động bằng JavaScript -->
+                </div>
+            </div>
+
+            <button id="next-btn" class="btn btn-secondary" disabled>Câu tiếp theo</button>
+        </div>
+
+        <div id="quiz-result" class="quiz-section">
+            <div class="result-container">
+                <h2>🎉 Hoàn thành!</h2>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="score-text">0</span>
+                        <span class="score-total">/ <span id="total-score">10</span></span>
+                    </div>
+                </div>
+                <p id="result-message">Tuyệt vời!</p>
+                <div class="result-details">
+                    <p>✅ Đúng: <strong id="correct-count">0</strong></p>
+                    <p>❌ Sai: <strong id="wrong-count">0</strong></p>
+                    <p>📊 Tỷ lệ: <strong id="percentage">0%</strong></p>
+                </div>
+                <button id="restart-btn" class="btn btn-primary">Làm lại</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
