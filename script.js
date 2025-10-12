@@ -18,12 +18,50 @@
   function arraysEqual(a,b){ if(a.length!==b.length) return false; for(let i=0;i<a.length;i++){ if(a[i]!==b[i]) return false; } return true; }
 
   /** Data and State **/
-  const DATA = window.GAME_DATA;
-  const RAW_QUESTIONS = Array.isArray(DATA.EachQuiz) ? DATA.EachQuiz : [];
-  const VISIBLE_QUESTIONS = RAW_QUESTIONS.filter(q => String((q.display ?? 'show')).trim().toLowerCase() !== 'hide');
-  const QUESTIONS = (DATA.main_shuffle_questions_order ? shuffle(VISIBLE_QUESTIONS) : VISIBLE_QUESTIONS)
-    .slice(0, DATA.main_total_questions);
-  const TOTAL_MAX_POINTS = QUESTIONS.reduce((sum, q) => sum + (Number(q.pmax) || 0), 0);
+  let DATA = window.GAME_DATA;
+  let RAW_QUESTIONS = [];
+  let VISIBLE_QUESTIONS = [];
+  let QUESTIONS = [];
+  let TOTAL_MAX_POINTS = 0;
+
+  function isHiddenQuestion(q){
+    const display = q.display;
+    if(display !== undefined){
+      if(typeof display === 'boolean') return display === false;
+      if(typeof display === 'number') return display === 0;
+      const val = String(display).trim().toLowerCase();
+      if(val === 'hide' || val === 'hidden' || val === 'none' || val === 'false' || val === '0') return true;
+    }
+    if(q.status !== undefined){
+      const st = String(q.status).trim().toLowerCase();
+      if(st && st !== 'active' && st !== 'show' && st !== 'visible') return true;
+    }
+    return false;
+  }
+
+  async function boot(){
+    // Optional external data override via ?data_url=...
+    try{
+      const url = new URL(window.location.href);
+      const dataUrl = url.searchParams.get('data_url');
+      if(dataUrl){
+        const res = await fetch(dataUrl, { cache: 'no-store' });
+        if(res.ok){
+          const json = await res.json();
+          window.GAME_DATA = json;
+        }
+      }
+    }catch(_e){ /* ignore override errors */ }
+
+    DATA = window.GAME_DATA;
+    RAW_QUESTIONS = Array.isArray(DATA?.EachQuiz) ? DATA.EachQuiz : [];
+    VISIBLE_QUESTIONS = RAW_QUESTIONS.filter(q => !isHiddenQuestion(q));
+    QUESTIONS = (DATA?.main_shuffle_questions_order ? shuffle(VISIBLE_QUESTIONS) : VISIBLE_QUESTIONS)
+      .slice(0, Number(DATA?.main_total_questions) || VISIBLE_QUESTIONS.length);
+    TOTAL_MAX_POINTS = QUESTIONS.reduce((sum, q) => sum + (Number(q.pmax) || 0), 0);
+
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  }
 
   const state = {
     currentIndex: 0,
@@ -590,5 +628,5 @@
   }
 
   // Boot
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  boot();
 })();
