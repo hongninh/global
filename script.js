@@ -224,10 +224,24 @@
       const rawIdx = RAW_QUESTIONS.findIndex(x => x.qid === q.qid);
       const allCount = RAW_QUESTIONS.length;
       const visibleCount = QUESTIONS.length;
+      const rawQ = rawIdx >= 0 ? RAW_QUESTIONS[rawIdx] : q;
       const disp = (q.display === undefined ? '(undefined)' : JSON.stringify(q.display));
+      const rawDisp = (rawQ.display === undefined ? '(undefined)' : JSON.stringify(rawQ.display));
       const status = (q.status === undefined ? '(undefined)' : JSON.stringify(q.status));
-      debugBanner.innerHTML = `display: ${disp} | status: ${status} | raw: ${allCount} | visible: ${visibleCount} | index: ${state.currentIndex+1}`;
+      const rawStatus = (rawQ.status === undefined ? '(undefined)' : JSON.stringify(rawQ.status));
+      const hiddenCount = RAW_QUESTIONS.filter(isHiddenQuestion).length;
+      const dataSrc = getDataScriptSrc();
+      debugBanner.innerHTML = `src: ${escapeHtml(dataSrc)} | raw: ${allCount} | visible: ${visibleCount} | hidden: ${hiddenCount} | qid: ${escapeHtml(q.qid)} | display: ${disp} (raw: ${rawDisp}) | status: ${status} (raw: ${rawStatus})`;
     } catch(_e){ /* ignore */ }
+  }
+
+  function getDataScriptSrc(){
+    const scripts = document.getElementsByTagName('script');
+    for(const s of scripts){
+      const src = s.getAttribute('src') || '';
+      if(src.includes('game_data.js')) return src;
+    }
+    return '(inline/overridden)';
   }
 
   function renderMedia(q){
