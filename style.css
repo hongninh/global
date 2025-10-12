@@ -17,6 +17,7 @@ body{
   background: radial-gradient(1200px 800px at 10% 0%, #0b1024, var(--bg));
   color: var(--fg);
 }
+.debug-banner{ margin-bottom: 10px; padding:8px 12px; border:1px dashed #2a3757; background:#0b1225; border-radius:10px; color:#cbd5e1; font-size:12px; }
 .container{ max-width: 880px; margin: 40px auto; padding: 0 20px; }
 .card{
   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));

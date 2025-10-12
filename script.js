@@ -87,6 +87,7 @@
   const timerEl = $('timer');
   const progressBar = $('progress-bar');
   const progressLabel = $('progress-label');
+  const debugBanner = $('debug-banner');
 
   const questionText = $('question-text');
   const mediaContainer = $('media-container');
@@ -180,6 +181,7 @@
       return;
     }
     const q = QUESTIONS[state.currentIndex];
+    renderDebug(q);
     questionText.textContent = capitalizeFirst(q.qtxt);
     clearNode(mediaContainer);
     clearNode(questionBody);
@@ -215,6 +217,17 @@
     const hintAllowed = (q.hint_allow !== undefined ? q.hint_allow : DATA.main_default_hint_allow) === true;
     btnHint.disabled = !hintAllowed || state.usedHint.has(q.qid);
     btnHint.hidden = !hintAllowed;
+  }
+
+  function renderDebug(q){
+    try{
+      const rawIdx = RAW_QUESTIONS.findIndex(x => x.qid === q.qid);
+      const allCount = RAW_QUESTIONS.length;
+      const visibleCount = QUESTIONS.length;
+      const disp = (q.display === undefined ? '(undefined)' : JSON.stringify(q.display));
+      const status = (q.status === undefined ? '(undefined)' : JSON.stringify(q.status));
+      debugBanner.innerHTML = `display: ${disp} | status: ${status} | raw: ${allCount} | visible: ${visibleCount} | index: ${state.currentIndex+1}`;
+    } catch(_e){ /* ignore */ }
   }
 
   function renderMedia(q){
