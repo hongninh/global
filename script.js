@@ -19,7 +19,11 @@
 
   /** Data and State **/
   const DATA = window.GAME_DATA;
-  const QUESTIONS = (DATA.main_shuffle_questions_order ? shuffle(DATA.EachQuiz) : DATA.EachQuiz).slice(0, DATA.main_total_questions);
+  const RAW_QUESTIONS = Array.isArray(DATA.EachQuiz) ? DATA.EachQuiz : [];
+  const VISIBLE_QUESTIONS = RAW_QUESTIONS.filter(q => String((q.display ?? 'show')).toLowerCase() !== 'hide');
+  const QUESTIONS = (DATA.main_shuffle_questions_order ? shuffle(VISIBLE_QUESTIONS) : VISIBLE_QUESTIONS)
+    .slice(0, DATA.main_total_questions);
+  const TOTAL_MAX_POINTS = QUESTIONS.reduce((sum, q) => sum + (Number(q.pmax) || 0), 0);
 
   const state = {
     currentIndex: 0,
@@ -114,6 +118,11 @@
 
   function updateProgress(){
     const total = QUESTIONS.length;
+    if(total === 0){
+      progressBar.style.width = '0%';
+      progressLabel.textContent = 'Câu 0/0';
+      return;
+    }
     const current = state.currentIndex + 1;
     const percent = Math.round((current/total)*100);
     progressBar.style.width = `${percent}%`;
@@ -123,6 +132,15 @@
   function clearNode(el){ while(el.firstChild) el.removeChild(el.firstChild); }
 
   function renderCurrent(){
+    if(QUESTIONS.length === 0){
+      questionText.textContent = 'Không có câu hỏi khả dụng.';
+      clearNode(mediaContainer);
+      clearNode(questionBody);
+      hintContent.hidden = true; hintContent.textContent = '';
+      feedbackEl.hidden = true; feedbackEl.textContent = '';
+      btnPrev.disabled = true; btnNext.disabled = true; btnSubmit.disabled = true; btnHint.disabled = true;
+      return;
+    }
     const q = QUESTIONS[state.currentIndex];
     questionText.textContent = capitalizeFirst(q.qtxt);
     clearNode(mediaContainer);
@@ -531,7 +549,7 @@
       }
     }
 
-    const totalMax = DATA.main_total_max_points;
+    const totalMax = TOTAL_MAX_POINTS || DATA.main_total_max_points;
     let total = 0; for(const [,p] of state.perQuestionPoints){ total += p; }
     const percent = Math.round((total/totalMax)*100);
     const passed = percent >= DATA.main_pass_threshold_percent;
