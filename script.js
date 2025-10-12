@@ -100,6 +100,10 @@
   const btnHint = $('btn-hint');
   const hintContent = $('hint-content');
   const feedbackEl = $('feedback');
+  const submitConfirm = $('submit-confirm');
+  const submitConfirmMsg = $('submit-confirm-message');
+  const btnConfirmSubmit = $('btn-confirm-submit');
+  const btnCancelSubmit = $('btn-cancel-submit');
 
   const scoreText = $('score-text');
   const passfailText = $('passfail-text');
@@ -126,9 +130,11 @@
     btnPrev.addEventListener('click', ()=> navigate(-1));
     btnNext.addEventListener('click', ()=> navigate(1));
     btnCheck.addEventListener('click', onCheck);
-    btnSubmit.addEventListener('click', submitGame);
+    btnSubmit.addEventListener('click', openSubmitConfirm);
     btnRestart.addEventListener('click', restart);
     btnHint.addEventListener('click', onHint);
+    btnConfirmSubmit.addEventListener('click', ()=>{ closeSubmitConfirm(); submitGame(); });
+    btnCancelSubmit.addEventListener('click', closeSubmitConfirm);
   }
 
   function startTimer(){
@@ -629,6 +635,17 @@
     quizView.hidden = true;
     resultView.hidden = false;
   }
+
+  function openSubmitConfirm(){
+    // Count checked vs total
+    let checkedCount = 0;
+    for(const q of QUESTIONS){ if(state.checked.has(q.qid)) checkedCount++; }
+    const remaining = Math.max(0, QUESTIONS.length - checkedCount);
+    const msg = `Bạn đã xác nhận ${checkedCount}/${QUESTIONS.length} câu. Còn ${remaining} câu chưa xác nhận. Bạn có muốn nộp bài ngay không?`;
+    submitConfirmMsg.textContent = msg;
+    submitConfirm.hidden = false;
+  }
+  function closeSubmitConfirm(){ submitConfirm.hidden = true; }
 
   function renderReview(){
     reviewList.innerHTML = '';
