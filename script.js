@@ -20,7 +20,7 @@
   /** Data and State **/
   const DATA = window.GAME_DATA;
   const RAW_QUESTIONS = Array.isArray(DATA.EachQuiz) ? DATA.EachQuiz : [];
-  const VISIBLE_QUESTIONS = RAW_QUESTIONS.filter(q => String((q.display ?? 'show')).toLowerCase() !== 'hide');
+  const VISIBLE_QUESTIONS = RAW_QUESTIONS.filter(q => String((q.display ?? 'show')).trim().toLowerCase() !== 'hide');
   const QUESTIONS = (DATA.main_shuffle_questions_order ? shuffle(VISIBLE_QUESTIONS) : VISIBLE_QUESTIONS)
     .slice(0, DATA.main_total_questions);
   const TOTAL_MAX_POINTS = QUESTIONS.reduce((sum, q) => sum + (Number(q.pmax) || 0), 0);
