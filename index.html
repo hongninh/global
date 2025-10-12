@@ -1,5 +1,50 @@
 <!DOCTYPE html>
-<html>
-<head><title>Hello GitHub</title></head>
-<body><h1>My first commit!</h1></body>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz JavaScript</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section id="quiz-view" class="card" aria-live="polite">
+        <header class="header">
+          <h1 class="title">Quiz JavaScript</h1>
+          <div class="progress" aria-hidden="true">
+            <div id="progress-bar" class="progress-bar"></div>
+          </div>
+          <div class="progress-label" id="progress-label">Câu 1/5</div>
+        </header>
+
+        <div id="question-container" class="question">
+          <h2 id="question-text" class="question-text">&nbsp;</h2>
+          <ul id="answers-list" class="answers" role="list"></ul>
+        </div>
+
+        <div class="actions">
+          <button id="btn-prev" type="button" class="btn" aria-label="Câu trước">Trước</button>
+          <span class="spacer"></span>
+          <button id="btn-next" type="button" class="btn" disabled>Tiếp</button>
+          <button id="btn-submit" type="button" class="btn primary" disabled>Nộp bài</button>
+        </div>
+      </section>
+
+      <section id="result-view" class="card" hidden>
+        <h2>Kết quả</h2>
+        <p id="score-text" class="score"></p>
+        <div id="review-list" class="review-list"></div>
+        <div class="actions">
+          <span class="spacer"></span>
+          <button id="btn-restart" type="button" class="btn primary">Làm lại</button>
+        </div>
+      </section>
+    </main>
+
+    <noscript>
+      Bạn cần bật JavaScript để chạy quiz này.
+    </noscript>
+
+    <script defer src="script.js"></script>
+  </body>
 </html>
